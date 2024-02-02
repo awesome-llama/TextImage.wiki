@@ -1,4 +1,5 @@
-## What about Unicode characters? Why only printable ASCII?
+## What about Unicode characters? 
+Why only printable ASCII?
 There are many considerations...
 
 - For UTF-8, ASCII characters take up 1 byte each but other characters take multiple. If the other characters must take up more space, why not just stick to using multiple 1-byte ASCII characters?
