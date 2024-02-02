@@ -1,8 +1,8 @@
 # Essentials
-* [Home](Home)
-* [Format Specifications](Format-Specifications)
-* [Data Streams](Data-Streams)
+### [Introduction](Introduction)
+### [Format Specifications](Format-Specifications)
+### [Data Streams](Data-Streams)
 
 # Extras
-* [Adoption](Adoption)
-* [Additional Notes](Additional-Notes)
+### [Adoption](Adoption)
+### [Additional Notes](Additional-Notes)
