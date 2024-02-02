@@ -4,7 +4,7 @@ The full ordered set of characters in use, indexed 0-93:
 
 ```!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~```
 
-## Layers
+# Layers
 An arbitrary number of layers can be specified. A layer serves a single purpose in an image, most often it is either color or transparency.
 
 A layer _conceptually_ consists of 5 parts:
@@ -14,7 +14,7 @@ A layer _conceptually_ consists of 5 parts:
 One layer should be given the purpose of `main` which indicates it is the most important to the image and is implied that this will be the layer to display as color.
 Transparency is specified with the purpose of `alpha`. 
 No other purpose is currently defined, it is open to custom use cases where additional layers are needed.
-If a layer does not exist within the image but is requested by the decoder, default values will be used instead. For `main` it is 0. For `alpha` it is 255.
+If a layer does not exist within the image but is requested by the decoder, default values will be used instead. For `main` it is `0`. For `alpha` it is `255` or whatever is considered 100% opaque.
 
 **Data stream type:**
 
@@ -33,7 +33,7 @@ Number of characters in the data stream.
 A string of data, only interpretable by the relevant data stream encoder/decoder. Note that in the image format this is stored separately to the above.
 
 
-## Structure
+# Structure
 The image format begins with magic number `txtimg`. This follows with a comma and then these key-value pairs separated by commas. Semicolons go between the key name and value. Identical implementation to [my save code format](https://awesome-llama.github.io/articles/my-save-code-format). This part of the format is known as CSKV or "comma-separated key-values".
 
 - version number `v` (currently `0`)
@@ -45,14 +45,14 @@ A vertical bar (`|`) then indicates the data streams will follow.
 
 Finally are the data streams, which are all concatenated without any separating character. The data stream length given in the properties allow them to be separated when needed.
 
-## Misc. Notes
+# Misc. Notes
 Reserved characters due to their usage as separators: `,` `:` `|` They must not be used within keys or values.
 
 Use of custom key names to store additional data is allowed however to avoid potential future conflicts prefix an underscore to the key name (these are reserved for custom use). 
 
-Data streams use pixels that are ordered left-to-right (x axis), bottom-to-top (y axis).
+Data streams use pixels that are ordered left-to-right (x axis), bottom-to-top (y axis). It is up to the encoder to ensure this happens. 
 
-## Example
+# Example
 The following is an example TextImage file, with explanation for some of the parts:
 
 ```
