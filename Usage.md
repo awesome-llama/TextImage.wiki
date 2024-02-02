@@ -10,3 +10,9 @@ Use the methods defined in [image_io.py](https://github.com/awesome-llama/TextIm
 - To save a TextImage object as a TextImage file, use the `save()` method or `text()` if you want it as a Python string.
 
 If you want more control such as creating arbitrary channels, you can create a blank TextImage object, specifying the image dimensions, and then add channels using `add_layer()`, which gives full control over data stream type, purpose, and of course, the data itself.
+
+
+## Dependencies
+- Requires Pillow and numpy.
+- pyperclip is used in `quick_preview.py` but not required anywhere else.
+- Python 3.10 or newer.
