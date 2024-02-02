@@ -1,8 +1,8 @@
-### Previewing
+## Previewing
 For a quick preview of an image that does not require writing your own code, you can run `quick_preview.py` to preview the TextImage stored in your system clipboard.
 
 
-### Code
+## Python Code
 Use the methods defined in [image_io.py](https://github.com/awesome-llama/TextImage/blob/main/image_io.py). An image can be stored as a `TextImage` object.
 
 - To create a TextImage object, use `load_from_pillow_image()` to load from a Pillow Image object. Use Pillow if you want to load an image from a file like PNG or JPG. If you already have a TextImage file, use `load_from_text_file()` or `load_from_text()` if it was a Python string. 
