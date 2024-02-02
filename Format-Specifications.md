@@ -8,18 +8,29 @@ The full ordered set of characters in use, indexed 0-93:
 An arbitrary number of layers can be specified. A layer serves a single purpose in an image, most often it is either color or transparency.
 
 A layer _conceptually_ consists of 5 parts:
-* purpose within the image
-* data stream type
-* data stream version (`0` for all data streams currently)
-* data stream length (number of characters in the data stream by itself)
-* the data stream
+
+**Purpose within the image:**
 
 One layer should be given the purpose of `main` which indicates it is the most important to the image and is implied that this will be the layer to display as color.
 Transparency is specified with the purpose of `alpha`. 
-No other purpose is currently defined, it is open to custom use cases where additional layers are needed
+No other purpose is currently defined, it is open to custom use cases where additional layers are needed.
+If a layer does not exist within the image but is requested by the decoder, default values will be used instead. For `main` it is 0. For `alpha` it is 255.
 
+**Data stream type:**
 
-Each data stream has corresponding properties to specify their type and usage. This enables easy expansion to support new methods beyond the 8-bit RGB and 8-bit generic lossless data streams currently implemented.
+The method used to encode the image data. There are currently two data stream types supported: 8-bit RGB (`RGB8`) and 8-bit generic lossless (`A8`). See [Data Streams](Data-Streams) for detailed info on how these are encoded.
+
+**Data stream version:**
+
+`0` for all data stream types currently.
+
+**Data stream length:**
+
+Number of characters in the data stream.
+
+**Data stream:**
+
+A string containing the image. Note that in the image format this is stored separately to the above.
 
 
 ## Structure
@@ -53,7 +64,3 @@ txtimg,v:0,x:14,y:17,p:8,main,RGB8,0,142,alpha,A8,0,101|<7?40vV53c><7)877798<7)8
 - `|` The concatenated data streams follow, in the order given by the properties (RGB8 and then A8)
 - ```<7?40vV53c><7)877798<7)877798<7)87779;!7H+B.D`@"Co8787779;j<7)8777953f!=J787;b77987779;!8787;!879877794e6p878787798<7N""?q!(FD<7)877798<7)8<7>``` RGB8 data stream
 - ```!!($/T($,%$%($,%$%($,%$%($,%$%($,%$%($,%$%($,%$%($,%$%($,%$%($,%($&%$$$)($&T($,%$%($,%$%($,%$%($,%($/``` A8 data stream
-
-
-## Data Streams
-See [Data Streams](Data-Streams).
