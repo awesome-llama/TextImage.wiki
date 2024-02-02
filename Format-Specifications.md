@@ -4,21 +4,37 @@ The full ordered set of characters in use, indexed 0-93:
 
 ```!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~```
 
-An arbitrary number of "data streams" can be specified. Each data stream has corresponding properties to specify their type and usage. This enables easy expansion to support new methods beyond the 8-bit RGB and 8-bit generic lossless data streams currently implemented.
+### Layers
+An arbitrary number of layers can be specified. A layer serves a single purpose in an image, most often it is either color or transparency.
 
+A layer _conceptually_ consists of 5 parts:
+* purpose within the image
+* data stream type
+* data stream version (`0` for all data streams currently)
+* data stream length (number of characters in the data stream by itself)
+* the data stream
+
+One layer should be given the purpose of `main` which indicates it is the most important to the image and is implied that this will be the layer to display as color.
+Transparency is specified with the purpose of `alpha`. 
+No other purpose is currently defined, it is open to custom use cases where additional layers are needed
+
+
+Each data stream has corresponding properties to specify their type and usage. This enables easy expansion to support new methods beyond the 8-bit RGB and 8-bit generic lossless data streams currently implemented.
+
+
+### Structure
 The image format begins with magic number `txtimg`. This follows with a comma and then these key-value pairs separated by commas. Semicolons go between the key name and value. Identical implementation to [my save code format](https://awesome-llama.github.io/articles/my-save-code-format). This part of the format is known as CSKV or "comma-separated key-values".
 
 - version number `v` (currently `0`)
 - image width `x` in pixels 
 - image height `y` in pixels
-- list of data stream properties `p` containing 4 alternating property values. First value indicates the total number of items in the list. The following properties are (in this order): 
-    - purpose within the image (`main`, `alpha`, etc. `main` is the main colour channel and should be highest priority. All images should have one. `alpha` indicates the layer is for transparency. No other purpose is currently defined, it is open to custom use cases where additional layers are needed)
-    - data stream type (`RGB8`, `A8`, etc.)
-    - data stream version (`0` for all data streams currently)
-    - data stream length (number of characters in the data stream by itself)
+- list of data stream properties `p` containing 4 alternating property values. First value indicates the total number of items in the list. The following properties are (in this order): purpose, type, version, length.
 
-A vertical bar (`|`) then indicates the data streams will follow, which are all concatenated without any separating character. 
+A vertical bar (`|`) then indicates the data streams will follow.
 
+Finally are the data streams, which are all concatenated without any separating character. The data stream length given in the properties allow them to be separated when needed.
+
+### Misc. Notes
 Reserved characters due to their usage as separators: `,` `:` `|` They must not be used within keys or values.
 
 Use of custom key names to store additional data is allowed however to avoid potential future conflicts prefix an underscore to the key name (these are reserved for custom use). 
@@ -40,4 +56,4 @@ txtimg,v:0,x:14,y:17,p:8,main,RGB8,0,142,alpha,A8,0,101|<7?40vV53c><7)877798<7)8
 
 
 ### Data Streams
-See [Data Streams](Data-Streams) for detailed information on them.
+See [Data Streams](Data-Streams).
