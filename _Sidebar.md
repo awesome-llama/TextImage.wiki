@@ -3,6 +3,7 @@
 ### [Home](Home)
 ### [Format Specifications](Format-Specifications)
 ### [Data Streams](Data-Streams)
+### [Usage](Usage)
 
 ***
 
