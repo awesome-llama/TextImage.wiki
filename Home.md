@@ -1,0 +1,1 @@
+This is the full documentation for TextImage.
