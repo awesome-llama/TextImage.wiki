@@ -30,7 +30,7 @@ Number of characters in the data stream.
 
 **Data stream:**
 
-A string containing the image. Note that in the image format this is stored separately to the above.
+A string of data, only interpretable by the relevant data stream encoder/decoder. Note that in the image format this is stored separately to the above.
 
 
 ## Structure
