@@ -8,3 +8,8 @@ The image format outlined here was necessitated by the lack of any decent way to
 - Uses printable ASCII characters only, no spaces and no newlines.
 - Simple enough to implement in Scratch (minimising the number of blocks and variables), enabling it to be more easily used in projects.
 - Offers significantly smaller file sizes compared to pre-existing Scratch methods, and in some cases even better than common image formats like PNG.
+
+### Links
+- [Example images](https://github.com/awesome-llama/TextImage/tree/main/images)
+- [Scratch Reference Implementation](https://scratch.mit.edu/projects/945312296/)
+- [List of projects using TextImage](Adoption)
