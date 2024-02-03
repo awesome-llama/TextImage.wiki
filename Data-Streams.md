@@ -11,7 +11,8 @@ The compression used here outperforms both QOI and PNG images in many cases (whe
 ## Chunks
 Name | Index | Size
 --- | --- | ---
-raw RGB value | 0-21 | 3
+raw RGB value | 0-20 | 3
+unassigned | 21 | N/A
 copy adjacent colour | 22-25 | 0
 index into a hash table like QOI | 26 | 1
 run-length encoding (RLE) of op codes | 27 | 2-95
