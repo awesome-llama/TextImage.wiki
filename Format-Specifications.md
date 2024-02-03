@@ -34,7 +34,7 @@ A string of data, only interpretable by the relevant data stream encoder/decoder
 
 
 # Structure
-The image format begins with magic number `txtimg`. This follows with a comma and then these key-value pairs separated by commas. Semicolons go between the key name and value. Identical implementation to [my save code format](https://awesome-llama.github.io/articles/my-save-code-format). This part of the format is known as CSKV or "comma-separated key-values".
+The image format begins with magic number `txtimg`. This follows with a comma and then these key-value pairs separated by commas. Colons go between the key name and value. Identical implementation to [my save code format](https://awesome-llama.github.io/articles/my-save-code-format). This part of the format is known as CSKV or "comma-separated key-values".
 
 - version number `v` (currently `0`)
 - image width `x` in pixels 
