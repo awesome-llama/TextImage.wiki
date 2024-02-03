@@ -21,7 +21,7 @@ luma difference volumes, size 2 | 73-90 | 1
 unassigned | 91-93 | N/A
 
 ### Raw RGB Value
-With 22 operations, each with 3 data characters, a mixed-base number (a₂₂,b₉₄,c₉₄,d₉₄) can be represented (internally referred to as a "4-tuple"). This can contain all 16,777,216 8-bit per channel RGB colours. 
+With 21 operations, each with 3 data characters, a mixed-base number (a₂₁,b₉₄,c₉₄,d₉₄) can be represented (internally referred to as a "4-tuple"). This can contain all 16,777,216 8-bit per channel RGB colours. 
 
 ### Copy Adjacent Colour
 Copy previous, vertical-forward, vertical, vertical-back.
