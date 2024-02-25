@@ -5,7 +5,7 @@ The full ordered set of characters in use, indexed 0-93:
 ```!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~```
 
 # Layers
-An arbitrary number of layers can be specified. A layer serves a single purpose in an image, most often it is either color or transparency.
+Any number of layers can be specified in an image but there must be at least 1. A layer serves a single purpose in an image, most often it is either color or transparency.
 
 A layer _conceptually_ consists of 5 parts:
 
@@ -16,7 +16,7 @@ Transparency is specified with the purpose of `alpha`.
 No other purpose is currently defined, it is open to custom use cases where additional layers are needed.
 If a layer does not exist within the image but is requested by the decoder, default values will be used instead. For `main` it is `0`. For `alpha` it is `255` or whatever is considered 100% opaque.
 
-There must be at least 1 layer in an image. The purpose must be unique to each layer, you cannot have two `main` layers for example.
+The purpose must be unique to each layer, you cannot have two `main` layers for example.
 
 **Data stream type:**
 
