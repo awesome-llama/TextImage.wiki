@@ -4,3 +4,4 @@ If you have a project you want to be added to the list, feel free to suggest it!
 - [3D Terrain Generator](https://scratch.mit.edu/projects/600000129/) by awesome-llama (terrain height and colour maps)
 - [Image Editor](https://scratch.mit.edu/projects/552647396/) by awesome-llama (default image format)
 - [TextImage Reference Implementation](https://scratch.mit.edu/projects/945312296/) by awesome-llama-test
+- [TextImage Converter](https://awesome-llama.github.io/utils/TextImage)
