@@ -5,6 +5,7 @@ Refer to [ops.xlsx](https://github.com/awesome-llama/TextImage/blob/main/documen
 # RGB8
 *RGB data, 8 bits per channel*
 *(although could accept any 3-channel 8-bit data, note that the compression expects minimal luma differences to be common like in photos)*
+Pixels indexed out of range are (0,0,0)
 
 The compression used here outperforms both QOI and PNG images in many cases (when they are represented as base 64). As far as I'm aware, this is the best image compression available for Scratch. 
 
@@ -41,6 +42,7 @@ Uses the function `chunk_RLE()` in [layer_utils.py](../layer_utils.py).
 *Generic single-channel 8-bit data*
 Example use case: transparency
 The letter A has no meaning as it represents generic data.
+Pixels indexed out of range are 0
 
 ## Chunks
 Name | Index | Size
