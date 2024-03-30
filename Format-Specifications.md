@@ -53,7 +53,7 @@ Reserved characters due to their usage as separators: `,` `:` `|` They must not 
 
 Use of custom key names to store additional data is allowed however the key name should be prefixed with an underscore to indicate they are custom and to prevent potential future conflicts with official features. These custom keys can be ignored by a standard decoder, it is up to the user of this format to implement any features that use them.
 
-Data streams use pixels that are ordered left-to-right (x axis), bottom-to-top (y axis). It is up to the encoder to ensure this happens. 
+Data streams use pixels that are ordered left-to-right (x axis), bottom-to-top (y axis). The image format has no way of specifying pixel order. It is up to the encoder to ensure pixels are ordered correctly from an input image. 
 
 # Example
 The following is an example TextImage file, with explanation for some of the parts:
