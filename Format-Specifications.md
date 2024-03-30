@@ -36,21 +36,22 @@ A string of data, only interpretable by the relevant data stream encoder/decoder
 
 
 # Structure
-The image format begins with magic number `txtimg`. This follows with a comma and then these key-value pairs separated by commas. Colons go between the key name and value. Identical implementation to [my save code format](https://awesome-llama.github.io/articles/my-save-code-format). This part of the format is known as CSKV or "comma-separated key-values".
-
+The image format begins with magic number `txtimg`. This follows with a comma and then these key-value pairs:
 - version number `v` (currently `0`)
 - image width `x` in pixels 
 - image height `y` in pixels
 - list of data stream properties `p` containing 4 alternating property values. First value indicates the total number of items in the list. The following properties are (in this order): purpose, type, version, length.
 
-A vertical bar (`|`) then indicates the data streams will follow.
+Colons separate the key name and value. Key-value pairs are separated by commas. This encoding is known as [CSKV or "comma-separated key-values"](https://awesome-llama.github.io/articles/my-save-code-format). 
 
-Finally are the data streams, which are all concatenated without any separating character. The data stream length given in the properties allow them to be separated when needed.
+Everything listed above is part of the "header". A vertical bar (`|`) indicates the end of the header.
+
+Finally are the data streams, which are all concatenated without any separating character in the order as given . The data stream length given in the properties allow them to be separated when needed.
 
 # Misc. Notes
 Reserved characters due to their usage as separators: `,` `:` `|` They must not be used within keys or values.
 
-Use of custom key names to store additional data is allowed however to avoid potential future conflicts prefix an underscore to the key name (these are reserved for custom use). 
+Use of custom key names to store additional data is allowed however the key name should be prefixed with an underscore to indicate they are custom and to prevent potential future conflicts with official features. These custom keys can be ignored by a standard decoder, it is up to the user of this format to implement any features that use them.
 
 Data streams use pixels that are ordered left-to-right (x axis), bottom-to-top (y axis). It is up to the encoder to ensure this happens. 
 
