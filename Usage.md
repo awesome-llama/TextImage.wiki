@@ -9,7 +9,7 @@ Use the methods defined in [image_io.py](https://github.com/awesome-llama/TextIm
 - To convert a TextImage object to a Pillow Image object, use the method `to_pillow_image()` (and from there you can manipulate or save it). 
 - To save a TextImage object as a TextImage file, use the `save()` method or `text()` if you want it as a Python string.
 
-If you want more control such as creating arbitrary channels, you can create a blank TextImage object, specifying the image dimensions, and then add channels using `add_layer()`, which gives full control over data stream type, purpose, and of course, the data itself.
+If you want more control such as creating arbitrary channels, you can use the `set_layer()` method in a TextImage object. 
 
 
 # Python Dependencies
