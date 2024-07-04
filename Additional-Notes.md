@@ -7,8 +7,9 @@ There are many considerations...
 - There is an increased risk that these other characters will not be supported, limiting the number of places this format can be used.
 
 
-## Escape characters
-Due to the format's use of characters such as the backslash and double quotes, it is affected by special purposes of characters that may require [escaping](https://en.wikipedia.org/wiki/Escape_character) to remain represented as text. This may mean the file size is increased slightly. Assuming all characters are evenly used 
+## Special characters
+Due to the format's use of characters such as the backslash and double quotes, it is affected by special purposes of characters that may require [escaping](https://en.wikipedia.org/wiki/Escape_character) to remain represented as text. This may mean the file size is increased slightly. 
+The format may conflict with text fields that expect markdown or fields that format emojis, quotes, and hyphens. Additionally note that some sequences of characters may trigger censors because they do not understand the context. (and consider that a bad word is only bad because of its usage or meaning given to it, no sequence of characters is inherently bad and use in a image format strips such negative context away).
 
 
 ## Lossy Compression
