@@ -2,7 +2,7 @@ This format stores images as printable text using 94 of the 95 printable ASCII c
 
 The full ordered set of characters in use, indexed 0-93:
 
-```!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~```
+```!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~```
 
 # Layers
 Any number of layers can be specified in an image but there must be at least 1. A layer serves a single purpose in an image, most often it is either color or transparency.
