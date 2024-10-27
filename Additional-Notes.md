@@ -3,11 +3,11 @@ Why only printable ASCII?
 There are many considerations...
 
 - [UTF-8](https://en.wikipedia.org/wiki/UTF-8) is by far the dominant encoding for text and in the format's use case, it's not an option that can be changed. UTF-8 is designed to be compatible with ASCII (which is an encoding not commonly used anymore but is still named as the first 128 characters are encoded identically). The printable ASCII characters (which are part of this overlap in encoding) take up 1 byte each in UTF-8 but other characters take multiple. If the other characters must take up more space, why not just stick to using multiple 1-byte characters? It's made even worse due to the overhead that UTF-8 requires for multiple-byte characters, [5 bits are lost when using 2 bytes for example](https://en.wikipedia.org/wiki/UTF-8#Encoding).
-- Scratch is typically not case-sensitive and there are many characters that Scratch will treat as identical. Costume names are case sensitive so the encoder/decoder uses costumes for each character which is unwieldy with the addition of more characters. 
+- Scratch is typically not case-sensitive and there are many characters that Scratch will treat as identical. Costume names are case sensitive so the encoder/decoder uses costumes for each character which is increasingly unwieldy with more characters. There is a way to condense all the characters into a single costume name but this requires a much slower iteration over the name's characters.
 - There is an increased risk that these other characters will not be supported, limiting the number of places this format can be used.
 
 
-## Special characters
+## Special Characters
 Due to the format's use of characters such as the backslash and double quotes, it is affected by special purposes of characters that may require [escaping](https://en.wikipedia.org/wiki/Escape_character) to remain represented as text. This may mean the file size is increased slightly. While a more limited character set had been considered, the problem becomes deciding on which characters to not use, but, there are too many conflicts considering the possible places the format could be used in. The format may conflict with text fields that expect markdown or fields that format emojis, quotes, and hyphens. It was therefore decided to go for the general solution and support all the characters.
 
 Additionally note that some sequences of characters may trigger language filters because they do not understand the context. This could result in corruption if the characters are censored. 
