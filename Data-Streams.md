@@ -20,7 +20,7 @@ copy adjacent colour | 22-25 | 0
 index into a hash table like QOI | 26 | 1
 run-length encoding (RLE) of op codes | 27 | 2-95
 difference volumes, size 1 | 28-72 | 1
-difference volumes, size 2 | 73-90 | 1
+difference volumes, size 2 | 73-90 | 2
 unassigned | 91-93 | N/A
 
 ### Raw RGB Value
