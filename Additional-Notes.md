@@ -10,7 +10,7 @@ There are many considerations...
 ## Special Characters
 Due to the format's use of characters such as the backslash and double quotes, it is affected by special purposes of characters that may require [escaping](https://en.wikipedia.org/wiki/Escape_character) to remain represented as text. This may mean the file size is increased slightly. While a more limited character set had been considered, the problem becomes deciding on which characters to not use, but, there are too many conflicts considering the possible places the format could be used in. The format may conflict with text fields that expect markdown or fields that format emojis, quotes, and hyphens. It was therefore decided to go for the general solution and support all the characters.
 
-Additionally note that some sequences of characters may trigger language filters because they do not understand the context. This could result in corruption if the characters are censored. 
+Additionally note that some sequences of characters may trigger language filters. This could result in corruption if the characters are censored. 
 (No sequence of characters is inherently bad. Their use in an image format being effectively pseudorandom has no negative context... but a bad word filter isn't going to know that)
 
 
