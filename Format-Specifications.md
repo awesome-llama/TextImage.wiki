@@ -14,7 +14,7 @@ A layer _conceptually_ consists of 5 parts:
 One layer must be given the purpose of `main` which indicates it is the most important to the image and is implied that this will be the layer to display as color.
 Transparency is specified with the purpose of `alpha`. 
 No other purpose is currently defined, it is open to custom use cases where additional layers are needed.
-If a layer does not exist within the image but is requested by the decoder, default values will be used instead. For `main` it is `0`. For `alpha` it is `255` which is considered 100% opaque.
+If a layer does not exist within the image but is requested by the decoder, default values will be used instead. For `main` it is `0` (black). For `alpha` it is `255` (100% opaque).
 
 The purpose must be unique to each layer, you cannot have two `main` layers for example.
 
