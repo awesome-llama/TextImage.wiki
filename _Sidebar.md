@@ -3,13 +3,14 @@
 ***
 
 ### [Home](Home)
-### [Format Specifications](Format-Specifications)
-### [Data Streams](Data-Streams)
-### [Usage](Usage)
+### [Motivations](Motivations)
+### [Canvas](Canvas)
+### [Depositor](Depositor)
+### [Generator Programming Language](Generator-Programming-Language)
 
 ***
 
-### [Adoption](Adoption)
-### [Additional Notes](Additional-Notes)
+Development
 
-***
+### [Contributing a Generator](Contributing-a-Generator)
+### [Timeline](Timeline)
