@@ -1,4 +1,4 @@
-This format stores images as printable text using 94 of the 95 printable ASCII characters. The one character excluded is space. In the commonly-used [UTF-8 text encoding](https://en.wikipedia.org/wiki/UTF-8), these characters each have a size of 1 byte.
+This format stores images as printable text using 94 printable ASCII characters. Space is not used. In the commonly-used [UTF-8 text encoding](https://en.wikipedia.org/wiki/UTF-8), these characters each have a size of 1 byte.
 
 The full ordered set of characters in use, indexed 0-93:
 
